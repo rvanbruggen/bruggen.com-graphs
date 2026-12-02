@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script>
+    /* Hidden theme switch, same as www.bruggen.com. ?theme=modern turns on the "modern Mondrian" palette (aubergine, oily blue, terracotta);
+       ?theme=classic switches back. Remembered per visitor, and carried along on links to the other bruggen.com sites and to the two graph apps. */
+    (function () {
+      var d = document.documentElement, k = 'bruggen-theme', t = null;
+      try {
+        var q = new URLSearchParams(location.search).get('theme');
+        if (q === 'modern') localStorage.setItem(k, 'modern');
+        else if (q === 'classic' || q === 'mondrian') localStorage.removeItem(k);
+        t = q === 'modern' ? 'modern' : (q === 'classic' || q === 'mondrian') ? null : localStorage.getItem(k);
+      } catch (e) { t = /[?&]theme=modern(&|$)/.test(location.search) ? 'modern' : null; }
+      if (t !== 'modern') return;
+      d.setAttribute('data-theme', 'modern');
+      document.addEventListener('DOMContentLoaded', function () {
+        document.querySelectorAll('a[href]').forEach(function (a) {
+          try {
+            var u = new URL(a.href);
+            if ((/(^|\.)bruggen\.com$/.test(u.hostname) || u.hostname === 'rvanbruggen.github.io') && u.host !== location.host) { u.searchParams.set('theme', 'modern'); a.href = u.href; }
+          } catch (e) {}
+        });
+      });
+    })();
+  </script>
+  <title>Two graphs · bruggen.com</title>
+  <meta name="description" content="Two graph apps by Rik Van Bruggen that run entirely in your browser on relate, Neo4j's embedded graph database: the Belgian Beer Graph and the ReadGraph." />
+  <link rel="canonical" href="https://graphs.bruggen.com/" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta property="og:title" content="Two graphs · bruggen.com" />
+  <meta property="og:description" content="The Belgian Beer Graph and the ReadGraph: two graph apps running entirely in your browser on relate." />
+  <meta property="og:url" content="https://graphs.bruggen.com/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://graphs.bruggen.com/og-graphs.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Two graphs: the Belgian Beer Graph and the ReadGraph" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <style>
+    :root {
+      --ink: #111; --canvas: #f5f2ea; --red: #d62718; --yellow: #f6c90e; --blue: #1d4e9e;
+      --yellow-hover: #e9bd06; --blue-hover: #1a4590;
+      --rule: clamp(8px, 1.1vw, 14px);
+      color-scheme: light;
+    }
+    /* Modern Mondrian (?theme=modern): aubergine for red, oily blue for blue, terracotta for yellow. */
+    :root[data-theme="modern"] { --red: #5e2a52; --blue: #1f4f5c; --yellow: #c9663f; --yellow-hover: #b85a35; --blue-hover: #1a434e; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; }
+    body {
+      background: var(--ink); color: var(--ink);
+      font-family: "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+    }
+    /* A Mondrian composition: black rules are the gaps between the blocks. */
+    .grid {
+      min-height: 100vh; min-height: 100dvh; padding: var(--rule);
+      display: grid; gap: var(--rule);
+      grid-template-columns: 3fr 3fr 1.1fr;
+      grid-template-rows: 1.1fr 3fr 0.8fr;
+      grid-template-areas:
+        "title    title    red"
+        "beer     read     side"
+        "foot     read     corner";
+    }
+    .block { background: var(--canvas); padding: clamp(16px, 2.4vw, 36px); min-width: 0; }
+    .title { grid-area: title; display: flex; flex-direction: column; justify-content: flex-end; gap: .4em; }
+    .title h1 { margin: 0; font-size: clamp(2.4rem, 6.5vw, 6rem); font-weight: 800; letter-spacing: -.045em; line-height: .9; }
+    .title p { margin: 0; font-size: clamp(1rem, 1.4vw, 1.25rem); opacity: .7; max-width: 46em; }
+    .title a { color: inherit; text-decoration-color: var(--red); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+    .red { grid-area: red; background: var(--red); }
+    .side { grid-area: side; }
+    .corner { grid-area: corner; background: var(--red); }
+    .foot { grid-area: foot; display: flex; align-items: flex-end; font-size: .85rem; color: #55534d; }
+    .foot a { color: inherit; }
+
+    /* The two doors */
+    .door {
+      display: flex; flex-direction: column; gap: .6em; text-decoration: none;
+      transition: background-color .2s;
+    }
+    .door.beer { grid-area: beer; background: var(--yellow); color: var(--ink); }
+    .door.read { grid-area: read; background: var(--blue); color: #fff; }
+    :root[data-theme="modern"] .door.beer { color: #fff; }
+    .door .kicker { font-size: .85rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; opacity: .85; }
+    .door h2 { margin: 0; font-size: clamp(2rem, 4.2vw, 4rem); font-weight: 800; letter-spacing: -.035em; line-height: .95; }
+    .door p { margin: 0; font-size: clamp(1rem, 1.4vw, 1.3rem); line-height: 1.4; max-width: 24em; }
+    .door .go {
+      margin-top: auto; align-self: flex-start; display: inline-flex; align-items: center; gap: .5em;
+      font-weight: 700; font-size: clamp(.95rem, 1.2vw, 1.1rem);
+      background: var(--ink); color: #fff; padding: .55em .9em; transition: background-color .2s, color .2s;
+    }
+    .door .go span { transition: transform .2s; }
+    .door:hover .go, .door:focus-visible .go { background: var(--canvas); color: var(--ink); }
+    .door:hover .go span, .door:focus-visible .go span { transform: translateX(4px); }
+    .door.read:focus-visible { outline: 4px solid var(--yellow); outline-offset: -4px; }
+    .door.beer:focus-visible { outline: 4px solid var(--ink); outline-offset: -4px; }
+    .door.read:hover { background: var(--blue-hover); }
+    .door.beer:hover { background: var(--yellow-hover); }
+
+    /* Phones: stack the blocks, keep a strip of colour at the bottom. */
+    @media (max-width: 720px) {
+      .grid {
+        grid-template-columns: 2fr 1fr 1fr;
+        grid-template-rows: auto auto auto 64px auto;
+        grid-template-areas:
+          "title    title    title"
+          "beer     beer     beer"
+          "read     read     read"
+          "side     red      corner"
+          "foot     foot     foot";
+      }
+      .door { min-height: 42vh; }
+      .title { min-height: 26vh; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  </style>
+</head>
+<body>
+  <main class="grid">
+    <header class="block title">
+      <h1>Two graphs.</h1>
+      <p>Belgian beer and ten years of reading, each running entirely in your browser on <a href="https://relatedb.ai/" target="_blank" rel="noopener">relate</a>, Neo4j's embedded graph database. No server, no install. Pick a door.</p>
+    </header>
+
+    <a class="block door beer" href="https://rvanbruggen.github.io/neo4j-relatedb-beergraph/">
+      <span class="kicker">The beer</span>
+      <h2>Belgian Beer Graph</h2>
+      <p>2,300 Belgian beers, their breweries and styles. Recommendations, a path finder and a sommelier agent that uses the graph as its memory.</p>
+      <span class="go">Open the Beer Graph <span aria-hidden="true">→</span></span>
+    </a>
+
+    <a class="block door read" href="https://rvanbruggen.github.io/neo4j-relatedb-readgraph/">
+      <span class="kicker">The books</span>
+      <h2>ReadGraph</h2>
+      <p>Ten years of my Goodreads library as a graph: books, authors, shelves and subjects. What to read next, and a librarian agent to ask.</p>
+      <span class="go">Open the ReadGraph <span aria-hidden="true">→</span></span>
+    </a>
+
+    <div class="block red" aria-hidden="true"></div>
+    <div class="block side" aria-hidden="true"></div>
+    <div class="block corner" aria-hidden="true"></div>
+    <footer class="block foot"><span>© Bruggen bv · <a href="https://www.bruggen.com/">bruggen.com</a></span></footer>
+  </main>
+</body>
+</html>
