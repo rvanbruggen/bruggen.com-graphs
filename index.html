@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <script>
     /* Hidden theme switch, same as www.bruggen.com. ?theme=modern turns on the "modern Mondrian" palette (aubergine, oily blue, terracotta);
-       ?theme=classic switches back. Remembered per visitor, and carried along on links to the other bruggen.com sites and to the two graph apps. */
+       ?theme=classic switches back. Remembered per visitor, and carried along on links to the other bruggen.com sites and to the two graph apps hosted here. */
     (function () {
       var d = document.documentElement, k = 'bruggen-theme', t = null;
       try {
@@ -26,30 +26,30 @@
       });
     })();
   </script>
-  <title>Two graphs · bruggen.com</title>
-  <meta name="description" content="Two graph apps by Rik Van Bruggen that run entirely in your browser on relate, Neo4j's embedded graph database: the Belgian Beer Graph and the ReadGraph." />
+  <title>Three graphs · bruggen.com</title>
+  <meta name="description" content="Three graph apps by Rik Van Bruggen: the Belgian Beer Graph and the ReadGraph, running entirely in your browser on relate, Neo4j's embedded graph database, and the EnterpriseGraph, a Neo4j graph that connects customers, tickets and documentation." />
   <link rel="canonical" href="https://graphs.bruggen.com/" />
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-  <meta property="og:title" content="Two graphs · bruggen.com" />
-  <meta property="og:description" content="The Belgian Beer Graph and the ReadGraph: two graph apps running entirely in your browser on relate." />
+  <meta property="og:title" content="Three graphs · bruggen.com" />
+  <meta property="og:description" content="The Belgian Beer Graph, the ReadGraph and the EnterpriseGraph: three graph apps built on Neo4j technology." />
   <meta property="og:url" content="https://graphs.bruggen.com/" />
   <meta property="og:type" content="website" />
-  <meta property="og:image" content="https://graphs.bruggen.com/og-graphs.jpg" />
+  <meta property="og:image" content="https://graphs.bruggen.com/og-three-graphs.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Two graphs: the Belgian Beer Graph and the ReadGraph" />
+  <meta property="og:image:alt" content="Three graphs: the Belgian Beer Graph, the ReadGraph and the EnterpriseGraph" />
   <meta name="twitter:card" content="summary_large_image" />
   <style>
     :root {
       --ink: #111; --canvas: #f5f2ea; --red: #d62718; --yellow: #f6c90e; --blue: #1d4e9e;
-      --yellow-hover: #e9bd06; --blue-hover: #1a4590;
+      --yellow-hover: #e9bd06; --blue-hover: #1a4590; --red-hover: #c02214;
       --rule: clamp(8px, 1.1vw, 14px);
       color-scheme: light;
     }
     /* Modern Mondrian (?theme=modern): aubergine for red, oily blue for blue, terracotta for yellow. */
-    :root[data-theme="modern"] { --red: #5e2a52; --blue: #1f4f5c; --yellow: #c9663f; --yellow-hover: #b85a35; --blue-hover: #1a434e; }
+    :root[data-theme="modern"] { --red: #5e2a52; --blue: #1f4f5c; --yellow: #c9663f; --yellow-hover: #b85a35; --blue-hover: #1a434e; --red-hover: #522447; }
     * { box-sizing: border-box; }
     html, body { margin: 0; height: 100%; }
     body {
@@ -60,34 +60,36 @@
     .grid {
       min-height: 100vh; min-height: 100dvh; padding: var(--rule);
       display: grid; gap: var(--rule);
-      grid-template-columns: 3fr 3fr 1.1fr;
+      grid-template-columns: 3fr 3fr 3fr 0.9fr;
       grid-template-rows: 1.1fr 3fr 0.8fr;
       grid-template-areas:
-        "title    title    red"
-        "beer     read     side"
-        "foot     read     corner";
+        "title    title    title    top"
+        "beer     read     ent      side"
+        "foot     read     ent      corner";
     }
     .block { background: var(--canvas); padding: clamp(16px, 2.4vw, 36px); min-width: 0; }
     .title { grid-area: title; display: flex; flex-direction: column; justify-content: flex-end; gap: .4em; }
     .title h1 { margin: 0; font-size: clamp(2.4rem, 6.5vw, 6rem); font-weight: 800; letter-spacing: -.045em; line-height: .9; }
     .title p { margin: 0; font-size: clamp(1rem, 1.4vw, 1.25rem); opacity: .7; max-width: 46em; }
     .title a { color: inherit; text-decoration-color: var(--red); text-decoration-thickness: 2px; text-underline-offset: 3px; }
-    .red { grid-area: red; background: var(--red); }
+    /* The third door is red, so the small blocks next to it are blue and yellow. */
+    .top { grid-area: top; background: var(--blue); }
     .side { grid-area: side; }
-    .corner { grid-area: corner; background: var(--red); }
+    .corner { grid-area: corner; background: var(--yellow); }
     .foot { grid-area: foot; display: flex; align-items: flex-end; font-size: .85rem; color: #55534d; }
     .foot a { color: inherit; }
 
-    /* The two doors */
+    /* The three doors */
     .door {
       display: flex; flex-direction: column; gap: .6em; text-decoration: none;
       transition: background-color .2s;
     }
     .door.beer { grid-area: beer; background: var(--yellow); color: var(--ink); }
     .door.read { grid-area: read; background: var(--blue); color: #fff; }
+    .door.ent { grid-area: ent; background: var(--red); color: #fff; }
     :root[data-theme="modern"] .door.beer { color: #fff; }
     .door .kicker { font-size: .85rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; opacity: .85; }
-    .door h2 { margin: 0; font-size: clamp(2rem, 4.2vw, 4rem); font-weight: 800; letter-spacing: -.035em; line-height: .95; }
+    .door h2 { margin: 0; font-size: clamp(1.9rem, 3.1vw, 3.4rem); font-weight: 800; letter-spacing: -.035em; line-height: .95; }
     .door p { margin: 0; font-size: clamp(1rem, 1.4vw, 1.3rem); line-height: 1.4; max-width: 24em; }
     .door .go {
       margin-top: auto; align-self: flex-start; display: inline-flex; align-items: center; gap: .5em;
@@ -97,21 +99,23 @@
     .door .go span { transition: transform .2s; }
     .door:hover .go, .door:focus-visible .go { background: var(--canvas); color: var(--ink); }
     .door:hover .go span, .door:focus-visible .go span { transform: translateX(4px); }
-    .door.read:focus-visible { outline: 4px solid var(--yellow); outline-offset: -4px; }
+    .door.read:focus-visible, .door.ent:focus-visible { outline: 4px solid var(--yellow); outline-offset: -4px; }
     .door.beer:focus-visible { outline: 4px solid var(--ink); outline-offset: -4px; }
     .door.read:hover { background: var(--blue-hover); }
     .door.beer:hover { background: var(--yellow-hover); }
+    .door.ent:hover { background: var(--red-hover); }
 
     /* Phones: stack the blocks, keep a strip of colour at the bottom. */
     @media (max-width: 720px) {
       .grid {
         grid-template-columns: 2fr 1fr 1fr;
-        grid-template-rows: auto auto auto 64px auto;
+        grid-template-rows: auto auto auto auto 64px auto;
         grid-template-areas:
           "title    title    title"
           "beer     beer     beer"
           "read     read     read"
-          "side     red      corner"
+          "ent      ent      ent"
+          "side     top      corner"
           "foot     foot     foot";
       }
       .door { min-height: 42vh; }
@@ -123,8 +127,8 @@
 <body>
   <main class="grid">
     <header class="block title">
-      <h1>Two graphs.</h1>
-      <p>Belgian beer and ten years of reading, each running entirely in your browser on <a href="https://relatedb.ai/" target="_blank" rel="noopener">relate</a>, Neo4j's embedded graph database. No server, no install. Pick a door.</p>
+      <h1>Three graphs.</h1>
+      <p>Belgian beer and ten years of reading, each running entirely in your browser on <a href="https://relatedb.ai/" target="_blank" rel="noopener">relate</a>, Neo4j's embedded graph database. No server, no install. And a third one for the enterprise, on a Neo4j database. Pick a door.</p>
     </header>
 
     <a class="block door beer" href="/beergraph/">
@@ -141,7 +145,14 @@
       <span class="go">Open the ReadGraph <span aria-hidden="true">→</span></span>
     </a>
 
-    <div class="block red" aria-hidden="true"></div>
+    <a class="block door ent" href="https://hammers-nails-web.vercel.app/" target="_blank" rel="noopener">
+      <span class="kicker">The enterprise</span>
+      <h2>Enterprise<wbr>Graph</h2>
+      <p>Hammers &amp; Nails, a made-up tool maker: customers from Salesforce, tickets from Jira and documentation from Confluence in one Neo4j graph. A customer view, a recall view and an assistant to ask.</p>
+      <span class="go">Open the EnterpriseGraph <span aria-hidden="true">↗</span></span>
+    </a>
+
+    <div class="block top" aria-hidden="true"></div>
     <div class="block side" aria-hidden="true"></div>
     <div class="block corner" aria-hidden="true"></div>
     <footer class="block foot"><span>© Bruggen bv · <a href="https://www.bruggen.com/">bruggen.com</a></span></footer>

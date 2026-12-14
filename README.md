@@ -1,17 +1,20 @@
 # bruggen.com-graphs
 
-The landing page at https://graphs.bruggen.com: two doors, one to the
+The landing page at https://graphs.bruggen.com: three doors. One to the
 [Belgian Beer Graph](https://graphs.bruggen.com/beergraph/)
 ([source](https://github.com/rvanbruggen/neo4j-relatedb-beergraph)) and one to the
 [ReadGraph](https://graphs.bruggen.com/readgraph/)
 ([source](https://github.com/rvanbruggen/neo4j-relatedb-readgraph)). Both run
 entirely in the browser on [relate](https://relatedb.ai/), Neo4j's embedded graph database.
+The third door goes to the [EnterpriseGraph](https://hammers-nails-web.vercel.app/)
+(Hammers & Nails), which is hosted on Vercel and is not built or deployed from here:
+it is only a link.
 
 ## How the site is put together
 
 | Path | Source |
 |---|---|
-| `/` | this repo: `index.html` (inline CSS), icons, `og-graphs.jpg`, `CNAME` |
+| `/` | this repo: `index.html` (inline CSS), icons, `og-three-graphs.jpg`, `CNAME` |
 | `/beergraph/` | `npm run build` of [neo4j-relatedb-beergraph](https://github.com/rvanbruggen/neo4j-relatedb-beergraph), `main` |
 | `/readgraph/` | `npm run build` of [neo4j-relatedb-readgraph](https://github.com/rvanbruggen/neo4j-relatedb-readgraph), `main` |
 | `/build.json` | the three commits the live site was built from |
@@ -40,7 +43,7 @@ build, and deploys the result to GitHub Pages (source: GitHub Actions).
 - Same Mondrian style, favicon and hidden `?theme=modern` switch as
   [www.bruggen.com](https://github.com/rvanbruggen/bruggen.com-www). The theme is
   carried along on links to the two apps.
-- Link preview (Open Graph) image: `og-graphs.jpg`, 1200x630, a screenshot of this
+- Link preview (Open Graph) image: `og-three-graphs.jpg`, 1200x630, a screenshot of this
   page. Use a new filename when replacing it, so WhatsApp and others fetch it again.
 - Preview the doors page locally: `python3 -m http.server 4501` and open
   http://localhost:4501 (the app paths only exist in the deployed build).
