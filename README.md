@@ -6,7 +6,7 @@ The landing page at https://graphs.bruggen.com: three doors. One to the
 [ReadGraph](https://graphs.bruggen.com/readgraph/)
 ([source](https://github.com/rvanbruggen/neo4j-relatedb-readgraph)). Both run
 entirely in the browser on [relate](https://relatedb.ai/), Neo4j's embedded graph database.
-The third door goes to the [EnterpriseGraph](https://hammers-nails-web.vercel.app/)
+The third door goes to the [EnterpriseGraph](https://enterprisegraph.bruggen.com/)
 (Hammers & Nails), which is hosted on Vercel and is not built or deployed from here:
 it is only a link.
 
